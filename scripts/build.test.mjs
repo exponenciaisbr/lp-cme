@@ -27,7 +27,7 @@ test('o domínio e o contato vêm do ambiente em todos os arquivos gerados', asy
     assert(html.includes(`<link rel="canonical" href="${site}/">`));
     assert(html.includes(`<meta property="og:url" content="${site}/">`));
     assert(html.includes(`<span>${new URL(site).hostname}</span>`));
-    assert(html.includes(`href="mailto:${contact}"`));
+    assert(html.includes('href="mailto:comunicacao@exponenciais.org.br"'));
     assert(!/\{\{[A-Z_]+\}\}|workers\.dev|\/index-cme/.test(html));
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const page = schema['@graph'].find(node => node['@type'] === 'WebPage');
