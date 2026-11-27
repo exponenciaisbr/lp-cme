@@ -803,9 +803,11 @@
     /* =========================================================
        MÓDULO 7 — ORGANIZAÇÕES BRASILEIRAS EM JORNADA
        ========================================================= */
-    .partners { display: grid; gap: var(--s-3); }
-    @media (min-width: 640px) { .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1024px) { .partners { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    /* flex com quebra (em vez de grid) para centralizar a última linha quando ela não está completa */
+    .partners { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); }
+    .partners > .partner { flex: 0 0 100%; min-width: 0; }
+    @media (min-width: 640px) { .partners > .partner { flex-basis: calc((100% - var(--s-3)) / 2); } }
+    @media (min-width: 1024px) { .partners > .partner { flex-basis: calc((100% - 2 * var(--s-3)) / 3); } }
     .partner {
       background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--line);
       padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-3);
@@ -1322,6 +1324,14 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </li>
+          <li class="partner">
+            <img class="partner-logo" src="assets/img/parceiro-impulsogov.webp" alt="ImpulsoGov" width="380" height="67" loading="lazy" decoding="async">
+            <h3>ImpulsoGov</h3>
+            <p>A ImpulsoGov é uma organização sem fins lucrativos que trabalha em parceria com governos para fortalecer o Sistema Único de Saúde (SUS) por meio de dados, tecnologia e inovação. Já apoiou diretamente mais de 430 municípios brasileiros, onde vivem cerca de 23 milhões de pessoas.</p>
+            <a class="more" href="https://www.impulsogov.org/" target="_blank" rel="noopener">Conheça a ImpulsoGov
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
@@ -1460,7 +1470,7 @@
           <li>
             <img src="assets/img/equipe-fabio-tran-2026-11.webp" alt="Retrato de Fabio Tran, diretor executivo do CMe" width="224" height="224" loading="lazy" decoding="async">
             <p class="equipe-nome">Fabio Tran</p>
-            <p class="equipe-cargo">Diretor Executivo</p>
+            <p class="equipe-cargo">Diretor<br>Executivo</p>
           </li>
           <li>
             <img src="assets/img/equipe-rosangela-alves-2026-11b.webp" alt="Retrato de Rosângela Alves, diretora estatutária do CMe" width="224" height="224" loading="lazy" decoding="async">
